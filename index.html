@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Eventos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- CABEÇALHO -->
+        <header class="header">
+            <h1>🎉 Gestor de Eventos</h1>
+            <p class="subtitle">Crie, gerencie e acompanhe confirmações em tempo real</p>
+        </header>
+
+        <!-- ABAS DE NAVEGAÇÃO -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="mostrarAba('criar')">➕ Criar Evento</button>
+            <button class="tab-btn" onclick="mostrarAba('listar')">📋 Meus Eventos</button>
+        </nav>
+
+        <!-- ABA CRIAR EVENTO -->
+        <div id="criar" class="tab-content active">
+            <div class="form-card">
+                <h2>Novo Evento</h2>
+                <form id="formEvento" class="form-grid">
+                    <div class="form-group">
+                        <label for="nomeEvento">Nome do Evento *</label>
+                        <input type="text" id="nomeEvento" required placeholder="Ex: Festa de Aniversário">
+                    </div>
+                    <div class="form-group">
+                        <label for="descricaoEvento">Descrição</label>
+                        <textarea id="descricaoEvento" rows="3" placeholder="Detalhes sobre o evento..."></textarea>
+                    </div>
+                    <div class="form-group">
+    <label for="emailEvento">📧 Seu e-mail (receberá a lista de confirmações)</label>
+    <input type="email" id="emailEvento" placeholder="seu@email.com">
+</div>
+
+<div class="form-group">
+    <label for="telefoneEvento">📱 WhatsApp (receberá cada confirmação)</label>
+    <input type="tel" id="telefoneEvento" placeholder="5511999999999" maxlength="13">
+</div>
+                    <div class="form-group">
+                        <label for="dataEvento">Data *</label>
+                        <input type="date" id="dataEvento" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="horaEvento">Hora *</label>
+                        <input type="time" id="horaEvento" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span>🚀 Criar Evento</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ABA LISTAR EVENTOS -->
+        <div id="listar" class="tab-content">
+            <div class="stats-card">
+                <h3>📊 Estatísticas Gerais</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalEventos">0</div>
+                        <div class="stat-label">Total de Eventos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalConfirmacoes">0</div>
+                        <div class="stat-label">Confirmações</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="listaEventos" class="events-grid">
+                <!-- Eventos serão inseridos aqui -->
+            </div>
+        </div>
+
+        <!-- NOTIFICAÇÃO -->
+        <div id="notificacao" class="notificacao hidden">
+            <span id="notificacaoTexto"></span>
+            <button onclick="fecharNotificacao()">✖</button>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE CONFIRMAÇÃO (LINK ÚNICO) -->
+    <div id="confirmacao" class="confirmacao-page hidden">
+        <div class="confirmacao-container">
+            <div class="confirmacao-card">
+                <h2>🎉 Confirme sua Presença</h2>
+                <div id="infoEventoConfirmacao"></div>
+                <form id="formConfirmacao" class="form-confirmacao">
+                    <div class="form-group">
+                        <label for="nomeConfirmacao">Nome *</label>
+                        <input type="text" id="nomeConfirmacao" required placeholder="Seu nome">
+                    </div>
+                    <div class="form-group">
+                        <label for="sobrenomeConfirmacao">Sobrenome *</label>
+                        <input type="text" id="sobrenomeConfirmacao" required placeholder="Seu sobrenome">
+                    </div>
+                    <button type="submit" class="btn btn-success">
+                        <span>✅ Confirmar Presença</span>
+                    </button>
+                </form>
+                <div id="mensagemConfirmacao" class="mensagem-confirmacao hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<div class="form-group">
+    <label for="emailEvento">📧 Seu e-mail (receberá a lista de confirmações)</label>
+    <input type="email" id="emailEvento" placeholder="seu@email.com">
+</div>
+
+<div class="form-group">
+    <label for="telefoneEvento">📱 WhatsApp (receberá cada confirmação)</label>
+    <input type="tel" id="telefoneEvento" placeholder="5511999999999" maxlength="13">
+</div>
