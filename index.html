@@ -16,11 +16,11 @@
 
         <!-- ABAS DE NAVEGAÇÃO -->
         <nav class="nav-tabs">
-            <button class="tab-btn active" onclick="mostrarAba('criar')">➕ Criar Evento</button>
-            <button class="tab-btn" onclick="mostrarAba('listar')">📋 Meus Eventos</button>
+            <button class="tab-btn active" onclick="gestorEventos.mostrarAba('criar')">➕ Criar Evento</button>
+            <button class="tab-btn" onclick="gestorEventos.mostrarAba('listar')">📋 Meus Eventos</button>
         </nav>
 
-        <!-- ABA CRIAR EVENTO -->
+        <!-- ABA CRIAR EVENTO (sem campos de contato visíveis) -->
         <div id="criar" class="tab-content active">
             <div class="form-card">
                 <h2>Novo Evento</h2>
@@ -34,15 +34,6 @@
                         <textarea id="descricaoEvento" rows="3" placeholder="Detalhes sobre o evento..."></textarea>
                     </div>
                     <div class="form-group">
-    <label for="emailEvento">📧 Seu e-mail (receberá a lista de confirmações)</label>
-    <input type="email" id="emailEvento" placeholder="seu@email.com">
-</div>
-
-<div class="form-group">
-    <label for="telefoneEvento">📱 WhatsApp (receberá cada confirmação)</label>
-    <input type="tel" id="telefoneEvento" placeholder="5511999999999" maxlength="13">
-</div>
-                    <div class="form-group">
                         <label for="dataEvento">Data *</label>
                         <input type="date" id="dataEvento" required>
                     </div>
@@ -50,6 +41,20 @@
                         <label for="horaEvento">Hora *</label>
                         <input type="time" id="horaEvento" required>
                     </div>
+                    
+                    <!-- CAMPOS OCULTOS: visíveis apenas se quiser preencher -->
+                    <details style="margin-top: 10px;">
+                        <summary style="cursor: pointer; color: #48bb78; font-weight: 600;">📧📱 Opções avançadas (notificações)</summary>
+                        <div class="form-group" style="margin-top: 15px;">
+                            <label for="emailEvento">Seu e-mail (receberá a lista de confirmações)</label>
+                            <input type="email" id="emailEvento" placeholder="seu@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="telefoneEvento">WhatsApp (receberá cada confirmação)</label>
+                            <input type="tel" id="telefoneEvento" placeholder="5511999999999" maxlength="13">
+                        </div>
+                    </details>
+
                     <button type="submit" class="btn btn-primary">
                         <span>🚀 Criar Evento</span>
                     </button>
@@ -81,7 +86,7 @@
         <!-- NOTIFICAÇÃO -->
         <div id="notificacao" class="notificacao hidden">
             <span id="notificacaoTexto"></span>
-            <button onclick="fecharNotificacao()">✖</button>
+            <button onclick="gestorEventos.fecharNotificacao()">✖</button>
         </div>
     </div>
 
@@ -112,12 +117,3 @@
     <script src="script.js"></script>
 </body>
 </html>
-<div class="form-group">
-    <label for="emailEvento">📧 Seu e-mail (receberá a lista de confirmações)</label>
-    <input type="email" id="emailEvento" placeholder="seu@email.com">
-</div>
-
-<div class="form-group">
-    <label for="telefoneEvento">📱 WhatsApp (receberá cada confirmação)</label>
-    <input type="tel" id="telefoneEvento" placeholder="5511999999999" maxlength="13">
-</div>
